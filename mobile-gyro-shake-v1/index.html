@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>M&amp;M's 搖一搖 — Gyro Rich Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap&text=點擊後搖一！甜蜜加倍×2" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage" aria-label="M&M's 搖一搖互動廣告">
+
+      <!-- ── Cut 1 ─────────────────────────────── -->
+      <section class="cut cut1" id="cut1">
+        <!-- mm 在包裝後方，透過挖空的窗口看到 -->
+        <div class="mm-layer" id="mmLayer">
+          <img class="mm" src="assets/mm-1.png" alt="" data-x="128" data-y="648" />
+          <img class="mm" src="assets/mm-1.png" alt="" data-x="278" data-y="559" />
+          <img class="mm" src="assets/mm-2.png" alt="" data-x="230" data-y="648" />
+          <img class="mm" src="assets/mm-2.png" alt="" data-x="227" data-y="741" />
+          <img class="mm" src="assets/mm-3.png" alt="" data-x="326" data-y="651" />
+          <img class="mm" src="assets/mm-3.png" alt="" data-x="420" data-y="631" />
+          <img class="mm" src="assets/mm-4.png" alt="" data-x="128" data-y="741" />
+          <img class="mm" src="assets/mm-4.png" alt="" data-x="178" data-y="566" />
+          <img class="mm" src="assets/mm-5.png" alt="" data-x="326" data-y="747" />
+          <img class="mm" src="assets/mm-5.png" alt="" data-x="420" data-y="724" />
+        </div>
+
+        <!-- 包裝：整組套用挖洞遮罩 -->
+        <div class="package">
+          <div class="bg-cream"></div>
+          <img class="abs" src="assets/bg-body.svg" alt="" style="left:0;top:211.05px;width:640px;height:1149.954px" />
+          <div class="abs" style="left:0;top:209.05px;width:640px;height:16.852px">
+            <span class="fill" style="inset:-29.67% -0.16% -29.66% -0.15%"><img src="assets/divider.svg" alt="" /></span>
+          </div>
+          <img class="abs" src="assets/hole-shadow.svg" alt="" style="left:120px;top:483px;width:448px;height:403.833px" />
+          <div class="abs" style="left:96px;top:461px;width:448px;height:405.703px">
+            <span class="fill" style="inset:-1.48% -1.4% -1.48% -1.42%"><img src="assets/hole-rim.svg" alt="" /></span>
+          </div>
+
+          <img class="abs" src="assets/redmm.webp" alt="" style="left:309px;top:909px;width:323px;height:405px" />
+
+          <!-- 底部散落的巧克力（橢圓遮罩已烤進圖片 alpha） -->
+          <div class="abs" style="left:90.11px;top:1151.47px;width:61.776px;height:14.196px"><span class="fill" style="inset:-70.44% -16.19%"><img src="assets/shadow-red.svg" alt="" /></span></div>
+          <img class="abs" src="assets/candy-red.webp" alt="" style="left:82.68px;top:1118.72px;width:68.64px;height:40.56px" />
+
+          <div class="abs" style="left:178.02px;top:1191.72px;width:76.95px;height:17.325px"><span class="fill" style="inset:-46.18% -10.4%"><img src="assets/shadow-blue.svg" alt="" /></span></div>
+          <img class="abs" src="assets/candy-blue.webp" alt="" style="left:169.75px;top:1151.75px;width:85.5px;height:49.5px" />
+
+          <div class="abs" style="left:242.75px;top:1255.03px;width:85.5px;height:19.95px"><span class="fill" style="inset:-30.08% -7.02%"><img src="assets/shadow-orange.svg" alt="" /></span></div>
+          <img class="abs" src="assets/candy-orange.webp" alt="" style="left:234px;top:1209px;width:95px;height:57px" />
+
+          <div class="abs" style="left:180.18px;top:1288.56px;width:90.63px;height:22.26px"><span class="fill" style="inset:-26.95% -6.62%"><img src="assets/shadow-brown.svg" alt="" /></span></div>
+          <img class="abs" src="assets/candy-brown.webp" alt="" style="left:171.15px;top:1237.2px;width:100.7px;height:63.6px" />
+
+          <div class="abs" style="left:422.74px;top:1307.36px;width:111.51px;height:26.019px"><span class="fill" style="inset:-23.06% -5.38%"><img src="assets/shadow-yellow.svg" alt="" /></span></div>
+          <img class="abs" src="assets/candy-yellow.webp" alt="" style="left:412.55px;top:1247.33px;width:123.9px;height:74.34px" />
+
+          <img class="abs" src="assets/candy-bokeh.webp" alt="" style="left:-50px;top:1262px;width:202.4px;height:119.6px" />
+
+          <img class="abs" src="assets/logo-mm.webp" alt="M&amp;M's Chocolate" style="left:66px;top:185px;width:516px;height:267px" />
+          <img class="abs" src="assets/title.webp" alt="More to share!" style="left:64px;top:52px;width:510px;height:137px" />
+        </div>
+
+        <!-- CTA：iOS 需點擊授權 → 「點擊後搖一搖！」＋手；可直接搖 → 「搖一搖！」 -->
+        <div class="cta mode-tap" id="cta" aria-hidden="true">
+          <div class="cta-icon">
+            <div class="rot" style="left:54.93px;top:44.96px;width:77.705px;height:92.861px;--r:-25.43deg">
+              <div class="anim phone" style="width:48px;height:80px"><span class="fill" style="inset:0 0 -6.25% 0"><img src="assets/icon-phone.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:43.03px;top:77.35px;width:19.469px;height:40.363px;--r:-17.96deg">
+              <div class="anim wave" style="width:7.5px;height:40px"><span class="fill" style="inset:-6.25% -33.33%"><img src="assets/wave-l1.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:111.01px;top:40.6px;width:19.469px;height:40.363px;--r:-17.96deg">
+              <div class="anim wave" style="width:7.5px;height:40px"><span class="fill" style="inset:-6.25% -33.33%"><img src="assets/wave-r1.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:119.34px;top:26px;width:29.917px;height:60.776px;--r:-17.96deg">
+              <div class="anim wave" style="width:12px;height:60px"><span class="fill" style="inset:-4.17% -20.83%"><img src="assets/wave-r2.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:26px;top:68.92px;width:27.12px;height:61.061px;--r:165deg">
+              <div class="anim wave" style="width:12px;height:60px"><span class="fill" style="inset:-4.17% -20.83%"><img src="assets/wave-r3.svg" alt="" /></span></div>
+            </div>
+          </div>
+          <img class="abs hand" src="assets/hand-icon.svg" alt="" style="left:71px;top:88px;width:64px;height:78px" />
+          <div class="rot headline-tap" style="left:151.88px;top:9px;width:252.483px;height:156.364px;--r:6deg">
+            <p class="anim headline headline-2l">點擊後<br />搖一搖！</p>
+          </div>
+          <div class="rot headline-shake" style="left:131.16px;top:40.92px;width:278.35px;height:103.021px;--r:6deg">
+            <p class="anim headline">搖一搖！</p>
+          </div>
+          <div class="rot pill-pos" style="width:258.404px;height:89.543px;--r:-4deg">
+            <div class="anim pill">
+              <span class="pill-text">甜蜜加倍</span>
+              <span class="pill-x2"><span class="x">×</span><span class="two">2</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Cut 2 ─────────────────────────────── -->
+      <section class="cut cut2" id="cut2" aria-hidden="true">
+        <video id="cut2Video" src="assets/cut2.mp4" muted playsinline preload="none"></video>
+      </section>
+
+      <!-- 共用：OneAD logo、關閉 -->
+      <img class="abs logo-onead" src="assets/logo-onead.svg" alt="OneAD" />
+      <button class="close-hit" id="closeBtn" aria-label="關閉廣告">
+        <img src="assets/btn-close.svg" alt="" />
+      </button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
