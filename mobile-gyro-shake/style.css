@@ -98,9 +98,9 @@ html, body {
 
 .stage.is-closed { display: none; }
 
-/* ── CTA 按鈕（Figma 3203:934：360×80，rgba(0,0,0,.32)，全圓角）──
-   圖示（icon_shake 3205:49）：手指疊在手機上。
-   動畫 2 秒一輪：手指先點一下手機（漣漪）→ 手與手機一起搖（Figma 搖動曲線）＋聲波閃爍 */
+/* ── CTA 按鈕（Figma 3203:934：360×120，rgba(0,0,0,.32)，全圓角）──
+   左：手機搖動圖示（Frame 7，四道聲波）；右：兩行文案。
+   動畫照 Figma timeline：2 秒一輪，手機搖晃 + 聲波閃爍 */
 .cta {
   position: absolute;
   left: 0; top: 880px;
@@ -115,103 +115,64 @@ html, body {
 .cta-btn {
   position: absolute;
   left: 140px; top: 16px;
-  width: 360px; height: 80px;
+  width: 360px; height: 120px;
   border-radius: 300px;
   background: rgba(0, 0, 0, 0.32);
   transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .cta.is-bump .cta-btn { transform: scale(1.05); transition: transform 90ms ease-out; }
 
-.cta-btn img { position: absolute; display: block; max-width: none; }
+/* 圖示群組 126.35×102.85，位於 (24.02, 9) */
+.cta-icon { position: absolute; left: 24.02px; top: 9px; width: 126.346px; height: 102.849px; }
+.rot { position: absolute; display: flex; align-items: center; justify-content: center; }
+.rot > .anim { flex: none; position: relative; display: block; transform: rotate(var(--r)); }
 
-/* 圖示 52×50，位於 (27,12) */
-.cta-icon { position: absolute; left: 27px; top: 12px; width: 52px; height: 50px; }
-
-.cta-wave { position: absolute; top: 12px; width: 4.875px; height: 26px; opacity: 0.2; }
-.cta-wave-l { left: 2px; }
-.cta-wave-r { left: 45.13px; }
-.cta-wave img { width: calc(100% + 66.66%); height: calc(100% + 12.5%); left: -33.33%; top: -6.25%; }
-
-/* 手機＋手一起轉，軸心在手機中心 */
-.cta-combo {
-  position: absolute; inset: 0;
-  transform-origin: 30.5px 22px;
-}
-.cta-phone {
-  position: absolute;
-  left: 17.29px; top: -0.26px;   /* 34.971×48.527 外框置中 → 26.4×44 */
-  width: 26.4px; height: 44px;
-  transform: rotate(-12deg);
-}
-.cta-phone img { left: 0; top: 0; width: 26.4px; height: 46.75px; }
-
-.cta-tap { position: absolute; left: 18px; top: 16px; width: 40px; height: 50px; }
-.tap-ripple { left: 4px; top: -6px; width: 26px; height: 26px; opacity: 0; }
-.tap-hand { left: 0; top: 0; width: 40px; height: 48.75px; transform-origin: 40% 10%; }
-
-/* 文案（34px，位於 x 111） */
+/* 文案（30px／行高 1.2，位於 (156, 24)） */
 .cta-label {
   position: absolute;
-  left: 111px; top: 23px;
+  left: 156px; top: 24px;
+  width: 180px; height: 72px;
   font-family: 'Chiron GoRound TC', 'PingFang TC', 'Noto Sans TC', sans-serif;
   font-weight: 900;
-  font-size: 34px;
-  line-height: 1;
+  font-size: 30px;
+  line-height: 1.2;
   color: #ffd21f;
   text-shadow: 0 3px 0 rgba(62, 22, 6, 0.6);
   white-space: nowrap;
 }
 .label-tap, .label-shake { display: block; transition: opacity 240ms ease; }
-.label-shake { position: absolute; left: 0; top: 0; opacity: 0; }
+.label-shake { position: absolute; left: 0; top: 18px; opacity: 0; }
 
-/* 已可直接搖（Android／iOS 已授權）：收起手指，文案換成「搖一搖手機 !」 */
-.cta-tap { transition: opacity 240ms ease; }
-.cta.mode-shake .cta-tap { opacity: 0; }
+/* 已可直接搖（Android／iOS 已授權）：文案換成單行「手機搖一搖！」 */
 .cta.mode-shake .label-tap { opacity: 0; }
 .cta.mode-shake .label-shake { opacity: 1; }
 
-/* 循環動畫 */
-.cta.is-live .tap-hand   { animation: cta-press 2s linear infinite; }
-.cta.is-live .tap-ripple { animation: cta-ripple 2s linear infinite; }
-.cta.is-live .cta-combo  { animation: cta-shake 2s linear infinite; }
-.cta.is-live .cta-wave   { animation: cta-wave 2s linear infinite; }
+/* 循環動畫（Figma icon_phone / wave 曲線） */
+.cta-wave .anim { opacity: 0.2; }
+.cta.is-live .cta-phone .anim { animation: cta-phone 2s linear infinite; }
+.cta.is-live .cta-wave .anim  { animation: cta-wave 2s linear infinite; }
 
-/* 0–10%：手指按下手機 */
-@keyframes cta-press {
-  0%   { animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); transform: translate(0, 0) scale(1); }
-  5%   { animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); transform: translate(-1px, -4px) scale(0.92); }
-  10%, 100% { transform: translate(0, 0) scale(1); }
+@keyframes cta-phone {
+  0%    { animation-timing-function: ease-in-out; transform: rotate(var(--r)) scale(1); }
+  5%    { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 14deg)) scale(1.1); }
+  10%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 14deg)) scale(1.09); }
+  15%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 12deg)) scale(1.08); }
+  20%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 12deg)) scale(1.06); }
+  25%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 8deg))  scale(1.05); }
+  30%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 6deg))  scale(1.03); }
+  37.5%, 100% { transform: rotate(var(--r)) scale(1); }
 }
-@keyframes cta-ripple {
-  0%, 4% { opacity: 0; transform: scale(0.4); }
-  5%   { animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); opacity: 1; transform: scale(0.5); }
-  22%  { opacity: 0; transform: scale(1.5); }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-/* 10–47.5%：手與手機一起搖（Figma icon_phone 曲線，往後延 10%） */
-@keyframes cta-shake {
-  0%, 10% { animation-timing-function: ease-in-out; transform: rotate(0) scale(1); }
-  15%   { animation-timing-function: ease-in-out; transform: rotate(-14deg) scale(1.1); }
-  20%   { animation-timing-function: ease-in-out; transform: rotate(14deg)  scale(1.09); }
-  25%   { animation-timing-function: ease-in-out; transform: rotate(-12deg) scale(1.08); }
-  30%   { animation-timing-function: ease-in-out; transform: rotate(12deg)  scale(1.06); }
-  35%   { animation-timing-function: ease-in-out; transform: rotate(-8deg)  scale(1.04); }
-  40%   { animation-timing-function: ease-in-out; transform: rotate(6deg)   scale(1.02); }
-  47.5%, 100% { transform: rotate(0) scale(1); }
-}
-/* 聲波（Figma wave 曲線，往後延 10%） */
 @keyframes cta-wave {
-  0%, 10% { animation-timing-function: ease-in-out; opacity: 0.2; }
+  0%   { animation-timing-function: ease-in-out; opacity: 0.2; }
+  5%   { animation-timing-function: ease-in-out; opacity: 1; }
+  10%  { animation-timing-function: ease-in-out; opacity: 0.4; }
   15%  { animation-timing-function: ease-in-out; opacity: 1; }
   20%  { animation-timing-function: ease-in-out; opacity: 0.4; }
   25%  { animation-timing-function: ease-in-out; opacity: 1; }
-  30%  { animation-timing-function: ease-in-out; opacity: 0.4; }
-  35%  { animation-timing-function: ease-in-out; opacity: 1; }
-  50%, 100% { opacity: 0.2; }
+  40%, 100% { opacity: 0.2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta.is-live .tap-hand, .cta.is-live .tap-ripple,
-  .cta.is-live .cta-combo, .cta.is-live .cta-wave { animation: none; }
-  .cta-wave { opacity: 1; }
+  .cta.is-live .cta-phone .anim, .cta.is-live .cta-wave .anim { animation: none; }
+  .cta-wave .anim { opacity: 1; }
 }
