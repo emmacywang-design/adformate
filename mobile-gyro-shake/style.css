@@ -209,3 +209,31 @@ html, body {
   .cta.is-live .phone, .cta.is-live .wave, .cta.is-live .headline, .cta.is-live .pill { animation: none; }
   .wave { opacity: 1; }
 }
+
+/* ── CTA 兩種狀態 ───────────────────────────────
+   mode-tap  ：iOS 需先點擊取得授權（Figma 新版：手 + 「點擊後搖一搖！」）
+   mode-shake：已可直接搖（原版：「搖一搖！」） */
+.cta-icon { position: absolute; inset: 0; transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+.headline-2l { font-size: 60px; line-height: 1.1; }
+
+.pill-pos { left: 63px; top: 137px; transition: left 320ms cubic-bezier(0.23, 1, 0.32, 1), top 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hand, .headline-tap, .headline-shake { transition: opacity 240ms ease; }
+
+.cta.mode-tap   .headline-shake { opacity: 0; }
+.cta.mode-shake .headline-tap,
+.cta.mode-shake .hand { opacity: 0; }
+.cta.mode-shake .cta-icon { transform: translate(-6px, 3px); }
+.cta.mode-shake .pill-pos { left: 92px; top: 121.92px; }
+
+/* 手：跟著 2 秒循環點一下（與手機搖動同步） */
+.hand { transform-origin: 40% 20%; }
+.cta.is-live.mode-tap .hand { animation: hand-tap 2s linear infinite; }
+@keyframes hand-tap {
+  0%    { animation-timing-function: ease-in;  transform: translate(0, 0) scale(1); }
+  6%    { animation-timing-function: ease-out; transform: translate(-2px, 6px) scale(0.9); }
+  14%   { animation-timing-function: ease-in-out; transform: translate(0, 0) scale(1); }
+  100%  { transform: translate(0, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta.is-live.mode-tap .hand { animation: none; }
+}

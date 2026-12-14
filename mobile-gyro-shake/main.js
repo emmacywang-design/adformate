@@ -260,7 +260,10 @@
     } else {
       return;
     }
-    state.motionSeen = true;
+    if (!state.motionSeen) {
+      state.motionSeen = true;
+      setMode('shake'); // 感測器可用 → 不必再點擊，文案換回「搖一搖！」
+    }
 
     if (!state.ready || state.done) return;
 
@@ -308,9 +311,17 @@
   if (!needsPermission) listenSensors();
 
   // 點擊：iOS 第一次點擊要權限；其餘情況（桌機、拒絕權限）視為搖一下
+  // CTA 文案：預設「點擊後搖一搖！」，偵測到可用的動作感測就切成「搖一搖！」
+  function setMode(mode) {
+    cta.classList.toggle('mode-tap', mode === 'tap');
+    cta.classList.toggle('mode-shake', mode === 'shake');
+  }
+
+  // 點擊：iOS 第一次點擊要權限，同時算第一搖（點了立刻有回饋）；
+  // 沒有感測器（桌機、拒絕權限）時，每次點擊都算搖一下
   stage.addEventListener('pointerup', (ev) => {
     if (ev.target.closest('#closeBtn')) return;
-    if (needsPermission && !permissionAsked) { requestPermission(); return; }
+    if (needsPermission && !permissionAsked) requestPermission();
     if (!state.motionSeen) onShake((Math.random() - 0.5) * 2);
   });
 

@@ -6,7 +6,7 @@
   <title>M&amp;M's 搖一搖 — Gyro Rich Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap&text=搖一！甜蜜加倍×2" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap&text=點擊後搖一！甜蜜加倍×2" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -65,27 +65,33 @@
           <img class="abs" src="assets/title.webp" alt="More to share!" style="left:64px;top:52px;width:510px;height:137px" />
         </div>
 
-        <!-- CTA：搖一搖 -->
-        <div class="cta" id="cta" aria-hidden="true">
-          <div class="rot" style="left:48.93px;top:47.96px;width:77.705px;height:92.861px;--r:-25.43deg">
-            <div class="anim phone" style="width:48px;height:80px"><span class="fill" style="inset:0 0 -6.25% 0"><img src="assets/icon-phone.svg" alt="" /></span></div>
+        <!-- CTA：iOS 需點擊授權 → 「點擊後搖一搖！」＋手；可直接搖 → 「搖一搖！」 -->
+        <div class="cta mode-tap" id="cta" aria-hidden="true">
+          <div class="cta-icon">
+            <div class="rot" style="left:54.93px;top:44.96px;width:77.705px;height:92.861px;--r:-25.43deg">
+              <div class="anim phone" style="width:48px;height:80px"><span class="fill" style="inset:0 0 -6.25% 0"><img src="assets/icon-phone.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:43.03px;top:77.35px;width:19.469px;height:40.363px;--r:-17.96deg">
+              <div class="anim wave" style="width:7.5px;height:40px"><span class="fill" style="inset:-6.25% -33.33%"><img src="assets/wave-l1.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:111.01px;top:40.6px;width:19.469px;height:40.363px;--r:-17.96deg">
+              <div class="anim wave" style="width:7.5px;height:40px"><span class="fill" style="inset:-6.25% -33.33%"><img src="assets/wave-r1.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:119.34px;top:26px;width:29.917px;height:60.776px;--r:-17.96deg">
+              <div class="anim wave" style="width:12px;height:60px"><span class="fill" style="inset:-4.17% -20.83%"><img src="assets/wave-r2.svg" alt="" /></span></div>
+            </div>
+            <div class="rot" style="left:26px;top:68.92px;width:27.12px;height:61.061px;--r:165deg">
+              <div class="anim wave" style="width:12px;height:60px"><span class="fill" style="inset:-4.17% -20.83%"><img src="assets/wave-r3.svg" alt="" /></span></div>
+            </div>
           </div>
-          <div class="rot" style="left:37.03px;top:80.35px;width:19.469px;height:40.363px;--r:-17.96deg">
-            <div class="anim wave" style="width:7.5px;height:40px"><span class="fill" style="inset:-6.25% -33.33%"><img src="assets/wave-l1.svg" alt="" /></span></div>
+          <img class="abs hand" src="assets/hand-icon.svg" alt="" style="left:71px;top:88px;width:64px;height:78px" />
+          <div class="rot headline-tap" style="left:151.88px;top:9px;width:252.483px;height:156.364px;--r:6deg">
+            <p class="anim headline headline-2l">點擊後<br />搖一搖！</p>
           </div>
-          <div class="rot" style="left:105.01px;top:43.6px;width:19.469px;height:40.363px;--r:-17.96deg">
-            <div class="anim wave" style="width:7.5px;height:40px"><span class="fill" style="inset:-6.25% -33.33%"><img src="assets/wave-r1.svg" alt="" /></span></div>
-          </div>
-          <div class="rot" style="left:113.34px;top:29px;width:29.917px;height:60.776px;--r:-17.96deg">
-            <div class="anim wave" style="width:12px;height:60px"><span class="fill" style="inset:-4.17% -20.83%"><img src="assets/wave-r2.svg" alt="" /></span></div>
-          </div>
-          <div class="rot" style="left:131.16px;top:40.92px;width:278.35px;height:103.021px;--r:6deg">
+          <div class="rot headline-shake" style="left:131.16px;top:40.92px;width:278.35px;height:103.021px;--r:6deg">
             <p class="anim headline">搖一搖！</p>
           </div>
-          <div class="rot" style="left:20px;top:71.92px;width:27.12px;height:61.061px;--r:165deg">
-            <div class="anim wave" style="width:12px;height:60px"><span class="fill" style="inset:-4.17% -20.83%"><img src="assets/wave-r3.svg" alt="" /></span></div>
-          </div>
-          <div class="rot" style="left:92px;top:121.92px;width:258.404px;height:89.543px;--r:-4deg">
+          <div class="rot pill-pos" style="width:258.404px;height:89.543px;--r:-4deg">
             <div class="anim pill">
               <span class="pill-text">甜蜜加倍</span>
               <span class="pill-x2"><span class="x">×</span><span class="two">2</span></span>
