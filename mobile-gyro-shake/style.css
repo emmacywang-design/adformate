@@ -1,0 +1,219 @@
+/* M&M's 搖一搖 Gyro Rich Media — 設計稿 640×1360，整體等比縮放 */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #1a0a03;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 1360px;
+  background: #571e06;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--scale, 0.5));
+  transform-origin: center center;
+  touch-action: manipulation;
+}
+
+.cut { position: absolute; inset: 0; }
+
+.abs { position: absolute; display: block; }
+.fill { position: absolute; display: block; }
+.fill > img { display: block; width: 100%; height: 100%; max-width: none; }
+
+/* 裁切容器（對應 Figma 的 image crop） */
+.crop { position: absolute; overflow: hidden; pointer-events: none; }
+.crop > img { position: absolute; max-width: none; display: block; }
+
+/* ── 包裝：中間挖空，露出後面的 mm ─────────── */
+.package {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url(assets/bg-cream-mask.svg) 0 0 / 640px 1360px no-repeat;
+          mask: url(assets/bg-cream-mask.svg) 0 0 / 640px 1360px no-repeat;
+}
+.bg-cream { position: absolute; inset: 0; background: #f6f1e2; }
+
+.candy {
+  overflow: visible;
+  -webkit-mask: var(--m) no-repeat;
+          mask: var(--m) no-repeat;
+  -webkit-mask-position: var(--mp); mask-position: var(--mp);
+  -webkit-mask-size: var(--ms);     mask-size: var(--ms);
+}
+.candy > img { left: -37.88%; top: -578.61%; width: 251.96%; height: 1064.43%; }
+
+/* ── 中間區塊的 mm ──────────────────────────── */
+.mm-layer { position: absolute; inset: 0; pointer-events: none; }
+.mm {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100px; height: 100px;
+  object-fit: cover;
+  will-change: transform;
+  transform: translate3d(-200px, -200px, 0);
+}
+
+/* ── CTA 搖一搖 ─────────────────────────────── */
+.cta {
+  position: absolute;
+  left: 0; top: 880px;
+  width: 640px; height: 240px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1), transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cta.is-in { opacity: 1; transform: none; }
+
+.rot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rot > .anim { flex: none; position: relative; transform: rotate(var(--r)); }
+
+.headline {
+  font-family: 'Chiron GoRound TC', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  font-size: 68px;
+  line-height: 1.1;
+  color: #ffd21f;
+  text-shadow: 0 7px 0 rgba(62, 22, 6, 0.6);
+  white-space: nowrap;
+}
+
+.pill {
+  width: 254px;
+  height: 72px;
+  background: #c32129;
+  border: 5px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 0 rgba(62, 22, 6, 0.5);
+  overflow: hidden;
+  font-family: 'Chiron GoRound TC', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.pill-text {
+  position: absolute;
+  left: 21.01px; top: 9.79px;
+  font-size: 36px;
+  line-height: normal;
+  color: #fff;
+}
+.pill-x2 {
+  position: absolute;
+  left: 162.75px; top: 28.08px;
+  transform: translateY(-50%);
+  color: #ffd21f;
+  line-height: normal;
+}
+.pill-x2 .x   { font-size: 48px; letter-spacing: -4.8px; }
+.pill-x2 .two { font-size: 64px; letter-spacing: -6.4px; }
+
+/* CTA 循環動畫（Figma timeline：2s loop） */
+.cta.is-live .phone    { animation: phone-shake 2s linear infinite; }
+.cta.is-live .wave     { animation: wave-blink 2s linear infinite; }
+.cta.is-live .headline { animation: headline-pop 2s linear infinite; }
+.cta.is-live .pill     { animation: pill-hop 2s linear infinite; }
+
+@keyframes phone-shake {
+  0%    { animation-timing-function: ease-in-out; transform: rotate(var(--r)); }
+  5%    { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 14deg)) scale(1.1); }
+  10%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 14deg)) scale(1.09); }
+  15%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 12deg)) scale(1.08); }
+  20%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 12deg)) scale(1.06); }
+  25%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 8deg))  scale(1.05); }
+  30%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 6deg))  scale(1.03); }
+  37.5%, 100% { transform: rotate(var(--r)); }
+}
+
+@keyframes wave-blink {
+  0%   { animation-timing-function: ease-in-out; opacity: 0.2; }
+  5%   { animation-timing-function: ease-in-out; opacity: 1; }
+  10%  { animation-timing-function: ease-in-out; opacity: 0.4; }
+  15%  { animation-timing-function: ease-in-out; opacity: 1; }
+  20%  { animation-timing-function: ease-in-out; opacity: 0.4; }
+  25%  { animation-timing-function: ease-in-out; opacity: 1; }
+  40%, 100% { opacity: 0.2; }
+}
+.wave { opacity: 0.2; }
+.cta:not(.is-live) .wave { opacity: 1; }
+
+@keyframes headline-pop {
+  0%    { animation-timing-function: ease-out;    transform: rotate(var(--r)) scale(1); }
+  7.5%  { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 4deg)) scale(1.12); }
+  15%   { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) + 4deg)) scale(0.96); }
+  22.5% { animation-timing-function: ease-in-out; transform: rotate(calc(var(--r) - 2deg)) scale(1.04); }
+  30%, 100% { transform: rotate(var(--r)) scale(1); }
+}
+
+@keyframes pill-hop {
+  0%, 17.5% { animation-timing-function: ease-out; transform: rotate(var(--r)) translateY(0); }
+  25%   {
+    animation-timing-function: linear(0, 0.0985, 0.342, 0.6483, 0.9442, 1.1767, 1.3179, 1.364, 1.3302, 1.2427, 1.1314, 1.0233, 0.9377, 0.8853, 0.8675, 0.8791, 0.9105, 0.9509, 0.9904, 1.0219, 1.0414, 1.0482, 1.0443, 1.033, 1.0183, 1.0039, 0.9923, 0.9851, 0.9825, 0.9838, 0.9878, 0.9932, 0.9984, 1.0027, 1.0054, 1.0064, 1.0059, 1.0045, 1.0025, 1.0006, 0.9991, 0.9981, 0.9977, 0.9978, 0.9983, 0.9991, 0.9998, 1.0003, 1.0007, 1.0008, 1.0008);
+    transform: rotate(calc(var(--r) + 3deg)) translateY(-12px);
+  }
+  35%   { transform: rotate(calc(var(--r) - 2deg)) translateY(-4px); }
+  42.5%, 100% { transform: rotate(var(--r)) translateY(0); }
+}
+
+/* 每次搖動時 CTA 回饋一下 */
+.cta.is-bump .headline { animation: none; transform: rotate(var(--r)) scale(1.18); transition: transform 90ms ease-out; }
+
+/* ── Cut 2 ──────────────────────────────────── */
+.cut2 {
+  background: #571e06;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.06);
+  transition: opacity 520ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 520ms;
+}
+.cut2 video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage.is-cut2 .cut2 { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.stage.is-cut2 .cut1 { transition: opacity 520ms ease; opacity: 0; }
+
+/* ── 共用 ───────────────────────────────────── */
+.logo-onead {
+  left: 589.9px; top: 1318.5px;
+  width: 24.19px; height: 18.9px;
+  z-index: 5;
+}
+
+/* 觸發區 80×80（area_trigger）內含 40×40 的關閉鈕 */
+.close-hit {
+  position: absolute;
+  left: 536px; top: 52px;
+  width: 80px; height: 80px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+}
+.close-hit img { position: absolute; left: 40px; top: 0; width: 40px; height: 40px; display: block; }
+
+.stage.is-closed { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta.is-live .phone, .cta.is-live .wave, .cta.is-live .headline, .cta.is-live .pill { animation: none; }
+  .wave { opacity: 1; }
+}
