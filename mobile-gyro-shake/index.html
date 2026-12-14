@@ -6,7 +6,7 @@
   <title>M&amp;M's 搖一搖 — Gyro Rich Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap&text=點擊後搖一手機" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap&text=點擊後搖一手機%20!" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -65,21 +65,23 @@
           <img class="abs" src="assets/title.webp" alt="More to share!" style="left:64px;top:52px;width:510px;height:137px" />
         </div>
 
-        <!-- CTA 按鈕（Figma 3203:934）：點擊圖示 →「點擊後搖一搖」→ 搖動手機圖示 -->
+        <!-- CTA 按鈕（Figma 3203:934 / icon_shake 3205:49）：手指點手機 → 手與手機一起搖 -->
         <div class="cta mode-tap" id="cta" aria-hidden="true">
           <div class="cta-btn">
-            <span class="cta-tap">
-              <span class="tap-ripple"></span>
-              <img class="tap-hand" src="assets/hand-icon.svg" alt="" />
+            <span class="cta-icon">
+              <span class="cta-wave cta-wave-l"><img src="assets/cta-wave-l.svg" alt="" /></span>
+              <span class="cta-wave cta-wave-r"><img src="assets/cta-wave-r.svg" alt="" /></span>
+              <span class="cta-combo">
+                <span class="cta-phone"><img src="assets/cta-phone.svg" alt="" /></span>
+                <span class="cta-tap">
+                  <img class="tap-ripple" src="assets/cta-tap-ripple.svg" alt="" />
+                  <img class="tap-hand" src="assets/cta-hand.svg" alt="" />
+                </span>
+              </span>
             </span>
             <span class="cta-label">
-              <span class="label-tap">點擊後搖一搖</span>
-              <span class="label-shake">搖一搖手機</span>
-            </span>
-            <span class="cta-shake">
-              <img class="shake-wave shake-wave-l" src="assets/wave-l1.svg" alt="" />
-              <img class="shake-phone" src="assets/icon-phone.svg" alt="" />
-              <img class="shake-wave shake-wave-r" src="assets/wave-r1.svg" alt="" />
+              <span class="label-tap">點擊後搖一搖 !</span>
+              <span class="label-shake">搖一搖手機 !</span>
             </span>
           </div>
         </div>
