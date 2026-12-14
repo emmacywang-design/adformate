@@ -51,14 +51,6 @@ html, body {
 }
 .bg-cream { position: absolute; inset: 0; background: #f6f1e2; }
 
-.candy {
-  overflow: visible;
-  -webkit-mask: var(--m) no-repeat;
-          mask: var(--m) no-repeat;
-  -webkit-mask-position: var(--mp); mask-position: var(--mp);
-  -webkit-mask-size: var(--ms);     mask-size: var(--ms);
-}
-.candy > img { left: -37.88%; top: -578.61%; width: 251.96%; height: 1064.43%; }
 
 /* ── 中間區塊的 mm ──────────────────────────── */
 .mm-layer { position: absolute; inset: 0; pointer-events: none; }

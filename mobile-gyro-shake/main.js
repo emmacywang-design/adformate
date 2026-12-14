@@ -326,12 +326,28 @@
     stage.classList.add('is-closed');
   });
 
-  // 預先載入 Cut 2 影片
-  video.load();
+  // 預先載入 Cut 2 影片：iOS 會忽略 preload，所以在 Cut 1 期間用 fetch 整支下載，
+  // 下載完換成本機 blob，切到 Cut 2 時就能立刻播放。
+  // 若還沒下載完就切卡，維持原本的網址邊下載邊播。
+  function preloadVideo() {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+    fetch(video.currentSrc || video.src)
+      .then((res) => (res.ok ? res.blob() : Promise.reject(res.status)))
+      .then((blob) => {
+        if (stage.classList.contains('is-cut2')) return;
+        video.src = URL.createObjectURL(blob);
+        video.load();
+        state.videoPreloaded = true;
+      })
+      .catch(() => {});
+  }
 
   // 開始
   render();
-  const begin = () => requestAnimationFrame(() => setTimeout(intro, 250));
+  const begin = () => {
+    requestAnimationFrame(() => setTimeout(intro, 250));
+    preloadVideo(); // Cut 1 的圖片載完才開始下載影片，不跟首屏搶頻寬
+  };
   if (document.readyState === 'complete') begin();
   else addEventListener('load', begin);
 
