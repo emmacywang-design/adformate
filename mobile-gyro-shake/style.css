@@ -98,8 +98,8 @@ html, body {
 
 .stage.is-closed { display: none; }
 
-/* ── CTA 按鈕（Figma 3203:934：300×100，rgba(0,0,0,.32)，全圓角）──
-   左：手握手機圖（80×93，水平翻轉）；右：兩行文案 PingFang TC Semibold 32px。
+/* ── CTA 按鈕（Figma 3203:934：300×100，rgba(0,0,0,.32)，4px 白框，全圓角，水平置中）──
+   左：手握手機圖（69×80，水平翻轉）；右：兩行文案 PingFang TC Semibold 32px。
    動畫 2 秒一輪：以手腕為軸左右甩（沿用 Figma 手機搖動曲線），其餘時間靜止 */
 .cta {
   position: absolute;
@@ -114,27 +114,29 @@ html, body {
 
 .cta-btn {
   position: absolute;
-  left: 93px; top: 20px;
+  left: 170px; top: 32px;
   width: 300px; height: 100px;
+  box-sizing: border-box;
+  border: 4px solid #fff;
   border-radius: 300px;
   background: rgba(0, 0, 0, 0.32);
   transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .cta.is-bump .cta-btn { transform: scale(1.05); transition: transform 90ms ease-out; }
 
-/* 手握手機圖：位於 (26, 4)，80×93，Figma 為水平翻轉 */
+/* 手握手機圖：Figma 位於 (34, 12)，69×80，水平翻轉（座標扣掉 4px 白框） */
 .cta-hand {
   position: absolute;
-  left: 26px; top: 4px;
-  width: 80px; height: 93px;
+  left: 30px; top: 8px;
+  width: 69px; height: 80px;
   transform-origin: 25% 95%;   /* 手腕（翻轉後在左下） */
 }
-.cta-hand img { display: block; width: 80px; height: 93px; transform: scaleX(-1); }
+.cta-hand img { display: block; width: 69px; height: 80px; transform: scaleX(-1); }
 
-/* 文案：位於 (114, 12) */
+/* 文案：Figma 位於 (114, 12)（扣掉 4px 白框） */
 .cta-label {
   position: absolute;
-  left: 114px; top: 12px;
+  left: 110px; top: 8px;
   width: 160px; height: 76px;
   font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   font-weight: 600;
