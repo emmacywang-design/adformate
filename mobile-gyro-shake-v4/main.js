@@ -1,6 +1,6 @@
 /* M&M's 搖一搖 — Gyro Rich Media（聖誕版 v4）
  * 流程：Cut 1 mm 掉進窗口 → 點擊 → 陀螺儀授權 → Cut 2「搖三下」提示
- *      → 搖 3 下（mm 在窗口內晃動）→ Cut 3 影片
+ *      → 開始搖，提示消失 → 搖滿 3 下（mm 在窗口內晃動）→ Cut 3 影片
  * 沒有動作感測器（桌機預覽、拒絕授權）時，點一下畫面算搖一下。
  */
 (() => {
@@ -220,8 +220,11 @@
     kick(dirX);
     if (navigator.vibrate) navigator.vibrate(30);
 
-    prompt.classList.add('is-bump');
-    setTimeout(() => prompt.classList.remove('is-bump'), 140);
+    // 第一下搖動：提示與黑遮罩淡出，讓使用者看到 mm 晃動
+    if (state.shakes === 1) {
+      stage.classList.add('is-shaking');
+      prompt.setAttribute('aria-hidden', 'true');
+    }
 
     if (state.shakes >= CFG.shakesToCut3) {
       state.done = true;
@@ -235,7 +238,6 @@
     stage.classList.add('is-cut3');
     document.getElementById('cut3').setAttribute('aria-hidden', 'false');
     cta.classList.remove('is-live');
-    prompt.setAttribute('aria-hidden', 'true');
     try { video.currentTime = 0; } catch (_) { /* noop */ }
     const p = video.play();
     if (p && p.catch) p.catch(() => {});

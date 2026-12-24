@@ -177,10 +177,8 @@ html, body {
 .cta.phase-shake .tap-bar { opacity: 0; transform: translateX(-50%) scale(0.92); }
 .stage.is-shake .shake-prompt { opacity: 1; visibility: visible; transition-delay: 120ms, 0s; }
 .stage.is-shake .shake-hand img { transform: none; transition-delay: 120ms; }
-/* 進 Cut 3：提示跟著淡出 */
-.stage.is-cut3 .shake-prompt { opacity: 0; visibility: hidden; transition-delay: 0s, 320ms; }
-
-.shake-prompt.is-bump .shake-headline { animation: none !important; transform: scale(1.18); transition: transform 90ms ease-out; }
+/* 開始搖（第一下）：提示淡出 */
+.stage.is-shaking .shake-prompt { opacity: 0; visibility: hidden; transition-delay: 0s, 320ms; }
 
 /* ── 循環動畫（2 秒一輪）── */
 /* 狀態 1：聲波閃爍（Figma），手指輕點 */
