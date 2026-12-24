@@ -1,0 +1,229 @@
+/* M&M's 搖一搖 Gyro Rich Media — 設計稿 640×1360，整體等比縮放 */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #1a0a03;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 1360px;
+  background: #571e06;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--scale, 0.5));
+  transform-origin: center center;
+  touch-action: manipulation;
+}
+
+.cut { position: absolute; inset: 0; }
+
+.abs { position: absolute; display: block; }
+.fill { position: absolute; display: block; }
+.fill > img { display: block; width: 100%; height: 100%; max-width: none; }
+
+/* 裁切容器（對應 Figma 的 image crop） */
+.crop { position: absolute; overflow: hidden; pointer-events: none; }
+.crop > img { position: absolute; max-width: none; display: block; }
+
+/* ── 包裝：中間挖空，露出後面的 mm ─────────── */
+.package {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url(assets/bg-cream-mask.svg) 0 0 / 640px 1360px no-repeat;
+          mask: url(assets/bg-cream-mask.svg) 0 0 / 640px 1360px no-repeat;
+}
+.bg-cream { position: absolute; inset: 0; background: #f6f1e2; }
+
+
+/* ── 中間區塊的 mm ──────────────────────────── */
+.mm-layer { position: absolute; inset: 0; pointer-events: none; }
+.mm {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100px; height: 100px;
+  object-fit: cover;
+  will-change: transform;
+  transform: translate3d(-200px, -200px, 0);
+}
+
+/* (CTA 樣式見檔案最後) */
+
+/* ── Cut 3 ──────────────────────────────────── */
+.cut3 {
+  background: #571e06;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.06);
+  transition: opacity 520ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 520ms;
+}
+.cut3 video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage.is-cut3 .cut3 { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.stage.is-cut3 .cut1 { transition: opacity 520ms ease; opacity: 0; }
+
+/* ── 共用 ───────────────────────────────────── */
+.logo-onead {
+  left: 589.9px; top: 1318.5px;
+  width: 24.19px; height: 18.9px;
+  z-index: 5;
+}
+
+/* 觸發區 80×80（area_trigger）內含 40×40 的關閉鈕 */
+.close-hit {
+  position: absolute;
+  left: 536px; top: 52px;
+  width: 80px; height: 80px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+}
+.close-hit img { position: absolute; left: 40px; top: 0; width: 40px; height: 40px; display: block; }
+
+.stage.is-closed { display: none; }
+
+/* ── CTA：「點擊看更多」（Figma 3219:42） ── */
+.cta {
+  position: absolute;
+  left: 0; top: 880px;
+  width: 640px; height: 240px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1), transform 480ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cta.is-in { opacity: 1; transform: none; }
+
+.rot { position: absolute; display: flex; align-items: center; justify-content: center; }
+.rot > .anim { flex: none; position: relative; display: block; transform: rotate(var(--r)); }
+.rot > .anim > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
+
+/* ── 狀態 1：點擊看更多 ── */
+.tap-bar {
+  position: absolute;
+  left: 50%; top: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-radius: 300px;
+  background: rgba(0, 0, 0, 0.56);
+  white-space: nowrap;
+  transition: opacity 280ms ease, transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.click-icon { position: relative; flex: none; width: 70px; height: 82px; }
+.click-icon > img { position: absolute; display: block; max-width: none; }
+.click-shadow { left: 16.37px; top: 21.62px; width: 42.801px; height: 52.65px; }
+.click-hand   { left: 13.59px; top: 18.88px; width: 48.345px; height: 58.104px; transform-origin: 30% 10%; }
+.tap-text {
+  font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* ── Cut 2：搖三下提示（全版遮罩） ── */
+.shake-prompt {
+  position: absolute; inset: 0;
+  z-index: 20;
+  pointer-events: none;        /* 關閉鈕在遮罩下仍可點 */
+  background: rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 320ms ease, visibility 0s linear 320ms;
+}
+.shake-hand {
+  position: absolute;
+  left: 140px; top: 492px;
+  width: 360px; height: 375px;
+  transform-origin: 46% 78%;   /* 掌心：以手腕為軸會壓到「搖三下」 */
+}
+.shake-hand img {
+  display: block; width: 100%; height: 100%;
+  transform: scale(0.96);
+  transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.shake-headline {
+  position: absolute;
+  left: 320px; top: 801px;
+  font-family: 'Chiron GoRound TC', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  font-size: 60px;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+}
+
+/* 切換：點擊按鈕淡出，搖三下提示淡入 */
+.cta.phase-shake .tap-bar { opacity: 0; transform: translateX(-50%) scale(0.92); }
+.stage.is-shake .shake-prompt { opacity: 1; visibility: visible; transition-delay: 120ms, 0s; }
+.stage.is-shake .shake-hand img { transform: none; transition-delay: 120ms; }
+/* 進 Cut 3：提示跟著淡出 */
+.stage.is-cut3 .shake-prompt { opacity: 0; visibility: hidden; transition-delay: 0s, 320ms; }
+
+.shake-prompt.is-bump .shake-headline { animation: none !important; transform: scale(1.18); transition: transform 90ms ease-out; }
+
+/* ── 循環動畫（2 秒一輪）── */
+/* 狀態 1：聲波閃爍（Figma），手指輕點 */
+.click-wave .anim { opacity: 0.2; }
+.cta.is-live.phase-tap .click-wave .anim { animation: wave-blink 2s linear infinite; }
+.cta.is-live.phase-tap .click-hand { animation: click-press 2s linear infinite; }
+@keyframes wave-blink {
+  0%   { animation-timing-function: ease-in-out; opacity: 0.2; }
+  5%   { animation-timing-function: ease-in-out; opacity: 1; }
+  10%  { animation-timing-function: ease-in-out; opacity: 0.4; }
+  15%  { animation-timing-function: ease-in-out; opacity: 1; }
+  20%  { animation-timing-function: ease-in-out; opacity: 0.4; }
+  25%  { animation-timing-function: ease-in-out; opacity: 1; }
+  40%, 100% { opacity: 0.2; }
+}
+@keyframes click-press {
+  0%   { animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); transform: translate(0, 0) scale(1); }
+  4%   { animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); transform: translate(0, 3px) scale(0.94); }
+  12%, 100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Cut 2：手以手腕為軸甩、標題彈跳 */
+.stage.is-shake .shake-hand     { animation: hand-shake 2s linear infinite; }
+.stage.is-shake .shake-headline { animation: headline-pop 2s linear infinite; }
+@keyframes hand-shake {
+  0%    { animation-timing-function: ease-in-out; transform: rotate(0) scale(1); }
+  5%    { animation-timing-function: ease-in-out; transform: rotate(-14deg) scale(1.06); }
+  10%   { animation-timing-function: ease-in-out; transform: rotate(14deg)  scale(1.05); }
+  15%   { animation-timing-function: ease-in-out; transform: rotate(-12deg) scale(1.04); }
+  20%   { animation-timing-function: ease-in-out; transform: rotate(12deg)  scale(1.03); }
+  25%   { animation-timing-function: ease-in-out; transform: rotate(-8deg)  scale(1.02); }
+  30%   { animation-timing-function: ease-in-out; transform: rotate(6deg)   scale(1.01); }
+  37.5%, 100% { transform: rotate(0) scale(1); }
+}
+@keyframes headline-pop {
+  0%    { animation-timing-function: ease-out;    transform: rotate(0) scale(1); }
+  7.5%  { animation-timing-function: ease-in-out; transform: rotate(-4deg) scale(1.12); }
+  15%   { animation-timing-function: ease-in-out; transform: rotate(4deg)  scale(0.96); }
+  22.5% { animation-timing-function: ease-in-out; transform: rotate(-2deg) scale(1.04); }
+  30%, 100% { transform: rotate(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta.is-live .click-wave .anim, .cta.is-live .click-hand,
+  .stage.is-shake .shake-hand, .stage.is-shake .shake-headline { animation: none; }
+  .click-wave .anim { opacity: 1; }
+}
